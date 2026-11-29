@@ -404,10 +404,9 @@ const afficherInfoGinko = async () => {
     const arrets = await callGinko("DR/getArrets");
     const infos_ginko = arrets.find(a => a.nom === arretcible)
     console.log(infos_ginko)
-    conteneur.innerHTML = `<h3 class="lightmode">Type</h3><div class="type"></div><h3 class="lightmode">Multimodalité</h3><div class="multimodalite"></div><h3 class="lightmode">Accessibilité</h3><div class="accessibilite"></div>`
+    conteneur.innerHTML = `<h3 class="lightmode">Type</h3><div class="type"></div><h3 class="lightmode">Multimodalité</h3><div class="multimodalite"></div>`
     const content_type = document.querySelector(".type");
     const content_multimodalite = document.querySelector(".multimodalite");
-    const content_accessibilite = document.querySelector(".accessibilite");
     let liste_type = []
     let liste_multi = []
     if (infos_locales?.isArret !== false){liste_type.push("Arrêt")}
@@ -420,7 +419,6 @@ const afficherInfoGinko = async () => {
     
     if (liste_multi.length > 0) {content_multimodalite.innerHTML = `<p class="lightmode">${liste_multi.join(", ")}</p>`} else {content_multimodalite.innerHTML = `<p class="lightmode">Aucun autre moyen de transports à cet arrêt</p>`}
     
-    if (infos_ginko.accessibilite){content_accessibilite.innerHTML=`<p class="lightmode">Accessible</p>`} else {content_accessibilite.innerHTML=`<p class="lightmode">Non accessible</p>`}
 }
 const afficherTrainsArrivee = async () => {
   console.log("Fonction inoquée!")
