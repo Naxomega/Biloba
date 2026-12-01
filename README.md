@@ -25,7 +25,7 @@ Site internet qui permet d'avoir les horaires en temps réel des trams/bus Ginko
 - [ ] Mode Kiosque qui imite les écrans à quai (par exemple pour mettre un vieux télephone à l'entrée de chez vous pour voir les horaires)
 - [x] Annonces des bus/trams à haute voix (comme aux stations de tram)
 - [x] Priorités sur certaines lignes (par exemple, si je consulte la page Gare Viotte en venant de la ligne L3, les L3 remonteront en haut de la liste)
-- [ ] Menu paramètres qui permettera de modifier les paramètres de l'app (vous l'avez pas vue venir celle la) (annonces TTS, nombre d'horaires affichées en une fois, etc...)
+- [x] Menu paramètres qui permettera de modifier les paramètres de l'app (vous l'avez pas vue venir celle la) (annonces TTS, nombre d'horaires affichées en une fois, etc...)
 - [x] Implémentation d'autres services de transports liés de près ou de loin à Besançon (notamment les cars Mobigo et TER/TGV SNCF) (Trains uniquement)
 ## Implémentation des fonctionnalités
 Quelque chose codé "en dur", c'est qu'il est implémenté de manière fixe dans le code (par exemple un bouton T1 en html sur la page "Lignes"). Et le but c'est d'éliminer au maximum les fonctionnalités codées en dur (donc demander à l'API les lignes, et alors créer un bouton T1 avec les infos de l'API), car si Keolis changent les lignes ou autre infos, le site sera immédiatement obsolète, et de plus, ca réduit la charge de travail en termes de maintenance et d'amélioration (par exemple, si je veut modifier le design de la page des horaires, j'ai qu'un seul fichier à modifier au lieu des multiples autrefois)

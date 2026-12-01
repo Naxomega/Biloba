@@ -207,7 +207,9 @@ for (let index = 0; index < passages.length; index++) {
       if (attente==="0 min" && moyen==="bus"){attente=`<i class="fa-solid fa-bus-simple imminent"></i>`} // Affiche une icone de bus/tram
       if (attente==="0 min" && moyen==="tram"){attente=`<i class="fa-solid fa-train-tram imminent"></i>`}// lorsque l'arrivée est imminente
       let cle = part1+part2                                                                              // comme les écrans à quai
-      if (!trajets[cle]) {
+      if (part2===arretcible) {// n'affiche pas le trajet si il effectue son terminus ici
+        }                      // normalement fonctionnel coté API sauf pour la ligne T1 (ex-T2) coté Gare Viotte                                                    
+      else if (!trajets[cle]) {
           trajets[cle] = {ligne: part1, destination: part2, temps: [attente], prio: prio}
       }
       else if (trajets[cle] && attente==="Non desservi" || trajets[cle] && attente==="Non desservis") {trajets[cle].prio=-1;}
@@ -250,16 +252,19 @@ const afficherTrainsDepart = async () => {
       boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
       <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
                       <a onclick="toggle_fav()"" class="buttons"><i class="fa-solid fa-star"></i></a>
-                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>`}
+                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
+                      <a onclick="nonImp()" class="buttons"><i class="fa-solid fa-info"></i></a>`}
       
       
     else { boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
     <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
                       <a onclick="toggle_fav()"" class="buttons"><i class="fa-regular fa-star"></i></a>
-                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>`}
-      
+                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
+                      <a onclick="nonImp()" class="buttons"><i class="fa-solid fa-info"></i></a>`}
+    if (son) {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son"><i class="fa-solid fa-volume-low"></i></a>`}
+    else {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son"><i class="fa-solid fa-volume-xmark"></i></a>`}
   //alert("Fonction pas encore implémentée :/")
-  isRunning = "SNCF"
+  isRunning = "SNCFd"
     const nom = await nom_gare()
   console.log(nom)
   titre.innerHTML = `<h2>${nom}</h2>`
@@ -373,7 +378,7 @@ const afficherTrainsDepart = async () => {
       
       
       if (!isParti && depart_seconde && depart_seconde+retard_seconde > 0) {trains[clé]={de: de, vers: vers, temps: temps_depart, seconde: depart_seconde, type: type, voie: voie, statut: statut}}
-      
+      if (temps_arrivee==="1 min" && son) {ttsTrains(type, vers, "d")}
     }
     if (passages.length>0){
     conteneur.innerHTML = `<div class="buttonbar-train"></div>${Object.values(trains).sort((a, b) => a.seconde - b.seconde).map((a => `<div class="passage tile-${a.type.toLowerCase()}">
@@ -441,16 +446,19 @@ const afficherTrainsArrivee = async () => {
       boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
       <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
                       <a onclick="toggle_fav()"" class="buttons"><i class="fa-solid fa-star"></i></a>
-                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>`}
+                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
+                      <a onclick="nonImp()" class="buttons"><i class="fa-solid fa-info"></i></a>`}
       
       
     else { boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
     <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
                       <a onclick="toggle_fav()"" class="buttons"><i class="fa-regular fa-star"></i></a>
-                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>`}
+                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
+                      <a onclick="nonImp()" class="buttons"><i class="fa-solid fa-info"></i></a>`}
       
-  
-  isRunning = "SNCF"
+  if (son) {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son"><i class="fa-solid fa-volume-low"></i></a>`}
+    else {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son"><i class="fa-solid fa-volume-xmark"></i></a>`}
+  isRunning = "SNCFa"
     const nom = await nom_gare()
   console.log(nom)
     const uic = await id_gare()
@@ -559,7 +567,7 @@ const afficherTrainsArrivee = async () => {
 
       if (retard_depart) {temps_depart=temps_depart+retard_depart}
       if (retard_arrivee) {temps_arrivee=temps_arrivee+retard_arrivee}
-      
+      if (temps_arrivee==="1 min" && son) {ttsTrains(type, de, "a")}
       
       
      if (!isParti && arrivee_seconde && arrivee_seconde+retard_seconde > 0) {trains[clé]={de: de, vers: vers, temps: temps_arrivee, seconde: arrivee_seconde, type: type, voie: voie, statut: statut}}
@@ -584,6 +592,18 @@ const ttsGinko = (ligne, dest, vehicule) => {
     window.speechSynthesis.speak(utterance);
     }
 }
+const ttsTrains = (type, lieu, way) => {
+    if (type==="IC") {type="Intercité"}
+    else if (type==="TGV") {type="T-G-V"}
+    else if (type==="TER") {type=T-E-R}
+    if (way==="a") {const text = `Un train ${type} en provenance de ${lieu}, arrive bientôt en gare.`
+        const utterance = new SpeechSynthesisUtterance(text);
+    window.speechSynthesis.speak(utterance);}
+    if (way==="d") {const text = `Un train ${type} en direction de ${lieu}, va bientôt partir.`
+        const utterance = new SpeechSynthesisUtterance(text);
+    window.speechSynthesis.speak(utterance);}
+}
+const nonImp = () => {alert("Nom implémenté pour le moment")}
 const afficherGinko = () => {afficherHoraires(arretcible)}
 const bottomBar = () => {
   document.addEventListener("DOMContentLoaded", () => {
@@ -632,7 +652,9 @@ const bottomBar = () => {
 });
 };
 bottomBar(); afficherHoraires(arretcible);
-setInterval(() => {if (isRunning==="Ginko"){afficherHoraires(arretcible)};}, 10000)
+setInterval(() => { if (isRunning==="Ginko"){afficherHoraires(arretcible)};
+                    if (isRunning==="SNCFa"){afficherTrainsArrivee()}
+                    if (isRunning==="SNCFd"){afficherTrainsDepart()};}, 10000)
 setInterval(() => {if (isRunning==="Ginko"){ttscache=[]}}, 60000)
 
  // Rafraîchit les résultats tout les 10s selon les recommandations de Ginko
