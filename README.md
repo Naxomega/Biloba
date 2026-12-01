@@ -23,7 +23,7 @@ Site internet qui permet d'avoir les horaires en temps réel des trams/bus Ginko
 - [x] Infos trafic pour chaque ligne
 - [x] Retirer un maximum de choses codées en dur (partiel, voir plus bas)
 - [ ] Mode Kiosque qui imite les écrans à quai (par exemple pour mettre un vieux télephone à l'entrée de chez vous pour voir les horaires)
-- [ ] Annonces des bus/trams à haute voix (comme aux stations de tram)
+- [x] Annonces des bus/trams à haute voix (comme aux stations de tram)
 - [x] Priorités sur certaines lignes (par exemple, si je consulte la page Gare Viotte en venant de la ligne L3, les L3 remonteront en haut de la liste)
 - [ ] Menu paramètres qui permettera de modifier les paramètres de l'app (vous l'avez pas vue venir celle la) (annonces TTS, nombre d'horaires affichées en une fois, etc...)
 - [x] Implémentation d'autres services de transports liés de près ou de loin à Besançon (notamment les cars Mobigo et TER/TGV SNCF) (Trains uniquement)
