@@ -142,26 +142,26 @@
     if (fav_arret.includes(nomArret)) {
       if (type.includes("gare")){ boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
                       <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()"" class="buttons"><i class="fa-solid fa-star"></i></a>
+                      <a onclick="toggle_fav()" class="buttons"><i class="fa-solid fa-star"></i></a>
                       <a onclick="afficherTrainsDepart()" class="buttons"><i class="fa-solid fa-train"></i></a>
                       <a onclick="afficherInfoGinko()" class="buttons"><i class="fa-solid fa-info"></i></a>
                       `}
       
       else {boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
                       <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()"" class="buttons"><i class="fa-solid fa-star"></i></a>
+                      <a onclick="toggle_fav()" class="buttons"><i class="fa-solid fa-star"></i></a>
                       <a onclick="afficherInfoGinko()" class="buttons"><i class="fa-solid fa-info"></i></a>
                       `
     }}
     else { if (type.includes("gare")){boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
                       <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()"" class="buttons"><i class="fa-regular fa-star"></i></a>
+                      <a onclick="toggle_fav()" class="buttons"><i class="fa-regular fa-star"></i></a>
                       <a onclick="afficherTrainsDepart()" class="buttons"><i class="fa-solid fa-train"></i></a>
                       <a onclick="afficherInfoGinko()" class="buttons"><i class="fa-solid fa-info"></i></a>
                       `}
       else {boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
                       <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()"" class="buttons"><i class="fa-regular fa-star"></i></a>
+                      <a onclick="toggle_fav()" class="buttons"><i class="fa-regular fa-star"></i></a>
                       <a onclick="afficherInfoGinko()" class="buttons"><i class="fa-solid fa-info"></i></a>
                       `
     }}
@@ -251,14 +251,14 @@ const afficherTrainsDepart = async () => {
   if (fav_arret.includes(arretcible)) {
       boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
       <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()"" class="buttons"><i class="fa-solid fa-star"></i></a>
+                      <a onclick="toggle_fav()" class="buttons"><i class="fa-solid fa-star"></i></a>
                       <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
                       <a onclick="nonImp()" class="buttons"><i class="fa-solid fa-info"></i></a>`}
       
       
     else { boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
     <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()"" class="buttons"><i class="fa-regular fa-star"></i></a>
+                      <a onclick="toggle_fav" class="buttons"><i class="fa-regular fa-star"></i></a>
                       <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
                       <a onclick="nonImp()" class="buttons"><i class="fa-solid fa-info"></i></a>`}
     if (son) {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son"><i class="fa-solid fa-volume-low"></i></a>`}
@@ -390,7 +390,7 @@ const afficherTrainsDepart = async () => {
 else {conteneur.innerHTML=`<div class="buttonbar-train"></div><br><p class="lightmode">Aucun train trouvé</p>`}
       const boutons_train = document.querySelector(".buttonbar-train");
       boutons_train.innerHTML=`<a onclick="afficherTrainsDepart()" class="buttons depart selected">Départs</a>
-                      <a onclick="afficherTrainsArrivee()"" class="buttons arrivee">Arrivées</a>`
+                      <a onclick="afficherTrainsArrivee()" class="buttons arrivee">Arrivées</a>`
 }
 const afficherInfoGinko = async () => {
   const type = await type_arret()
@@ -398,24 +398,24 @@ const afficherInfoGinko = async () => {
     if (fav_arret.includes(arretcible)) {
       if (type.includes("gare")){ boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
                       <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()"" class="buttons"><i class="fa-solid fa-star"></i></a>
+                      <a onclick="toggle_fav()" class="buttons"><i class="fa-solid fa-star"></i></a>
                       <a onclick="afficherTrainsDepart()" class="buttons"><i class="fa-solid fa-train"></i></a>
                       <a onclick="afficherGinko()" class="buttons selected"><i class="fa-solid fa-info"></i></a>`}
       
       else {boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
                       <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()"" class="buttons"><i class="fa-solid fa-star"></i></a>
+                      <a onclick="toggle_fav()" class="buttons"><i class="fa-solid fa-star"></i></a>
                       <a onclick="afficherGinko()" class="buttons selected"><i class="fa-solid fa-info"></i></a>
                       `
     }}
     else { if (type.includes("gare")){boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
                       <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()"" class="buttons"><i class="fa-regular fa-star"></i></a>
+                      <a onclick="toggle_fav()" class="buttons"><i class="fa-regular fa-star"></i></a>
                       <a onclick="afficherTrainsDepart()" class="buttons"><i class="fa-solid fa-train"></i></a>
                       <a onclick="afficherGinko()" class="buttons selected"><i class="fa-solid fa-info"></i></a>`}
       else {boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
                       <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()"" class="buttons"><i class="fa-regular fa-star"></i></a>
+                      <a onclick="toggle_fav()" class="buttons"><i class="fa-regular fa-star"></i></a>
                       <a onclick="afficherGinko()" class="buttons selected"><i class="fa-solid fa-info"></i></a>`
     }}
     const infos_locales = await infos_arret()
@@ -445,14 +445,14 @@ const afficherTrainsArrivee = async () => {
   if (fav_arret.includes(arretcible)) {
       boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
       <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()"" class="buttons"><i class="fa-solid fa-star"></i></a>
+                      <a onclick="toggle_fav()" class="buttons"><i class="fa-solid fa-star"></i></a>
                       <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
                       <a onclick="nonImp()" class="buttons"><i class="fa-solid fa-info"></i></a>`}
       
       
     else { boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
     <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()"" class="buttons"><i class="fa-regular fa-star"></i></a>
+                      <a onclick="toggle_fav()" class="buttons"><i class="fa-regular fa-star"></i></a>
                       <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
                       <a onclick="nonImp()" class="buttons"><i class="fa-solid fa-info"></i></a>`}
       
@@ -582,7 +582,7 @@ const afficherTrainsArrivee = async () => {
 else {conteneur.innerHTML=`<div class="buttonbar-train"></div><br><p class="lightmode">Aucun train trouvé</p>`}
       const boutons_train = document.querySelector(".buttonbar-train");
       boutons_train.innerHTML=`<a onclick="afficherTrainsDepart()" class="buttons depart">Départs</a>
-                      <a onclick="afficherTrainsArrivee()"" class="buttons arrivee selected">Arrivées</a>`
+                      <a onclick="afficherTrainsArrivee()" class="buttons arrivee selected">Arrivées</a>`
 }
 const ttsGinko = (ligne, dest, vehicule) => {
 
@@ -595,7 +595,7 @@ const ttsGinko = (ligne, dest, vehicule) => {
 const ttsTrains = (type, lieu, way) => {
     if (type==="IC") {type="Intercité"}
     else if (type==="TGV") {type="T-G-V"}
-    else if (type==="TER") {type=T-E-R}
+    else if (type==="TER") {type="T-E-R"}
     if (way==="a") {const text = `Un train ${type} en provenance de ${lieu}, arrive bientôt en gare.`
         const utterance = new SpeechSynthesisUtterance(text);
     window.speechSynthesis.speak(utterance);}
