@@ -322,7 +322,7 @@ const afficherTrainsDepart = async () => {
       let retard_seconde = retard_depart
       let temps_depart
       let temps_arrivee
-      
+      let bulle_retard = ""
       let statut = ""
       let clé = de+vers+(depart_seconde || arrivee_seconde)
       if (passage.an) {statut=`<span class="bulle"><strong>ANNULÉ</strong></span>`}
@@ -333,22 +333,22 @@ const afficherTrainsDepart = async () => {
         let reste_seconde = retard_depart%3600
         let minutes = (reste_seconde/60).toString()
         
-        retard_depart = ` + ${heure}h${('0'+minutes).slice(-2)} de retard`
+        retard_depart = ` + ${heure}h${('0'+minutes).slice(-2)}`
         }
         
       
-      else {retard_depart = ` + ${Math.floor(retard_depart/60)} min de retard`}}
+      else {retard_depart = ` + ${Math.floor(retard_depart/60)} min`}}
       if (retard_arrivee){
       if (retard_arrivee >= 3600) {
         let heure = Math.floor(retard_arrivee/3600).toString()
         let reste_seconde = retard_arrivee%3600
         let minutes = (reste_seconde/60).toString()
         
-        retard_arrivee = ` + ${heure}h${('0'+minutes).slice(-2)} de retard`
+        retard_arrivee = ` + ${heure}h${('0'+minutes).slice(-2)}`
         }
         
       
-      else {retard_arrivee = ` + ${Math.floor(retard_arrivee/60)} min de retard`}}
+      else {retard_arrivee = ` + ${Math.floor(retard_arrivee/60)} min`}}
       if (depart_seconde){
       if (depart_seconde >= 3600) {
         let heure = Math.floor(depart_total/3600).toString()
@@ -372,19 +372,19 @@ const afficherTrainsDepart = async () => {
       
       else {temps_arrivee = `${Math.floor(arrivee_seconde/60)} min`}}
 
-
-      if (retard_depart) {temps_depart=temps_depart+retard_depart}
-      if (retard_arrivee) {temps_arrivee=temps_arrivee+retard_arrivee}
+if (retard_depart) {
+        bulle_retard=`<span class="bulle retard"><strong>${retard_depart}</strong></span>`}
       
       
-      if (!isParti && depart_seconde && depart_seconde+retard_seconde > 0) {trains[clé]={de: de, vers: vers, temps: temps_depart, seconde: depart_seconde, type: type, voie: voie, statut: statut}}
+      
+      if (!isParti && depart_seconde && depart_seconde+retard_seconde > 0) {trains[clé]={de: de, vers: vers, temps: temps_depart, seconde: depart_seconde, type: type, voie: voie, statut: statut, retard: bulle_retard}}
       if (temps_arrivee==="1 min" && son) {ttsTrains(type, vers, "d")}
     }
     if (passages.length>0){
     conteneur.innerHTML = `<div class="buttonbar-train"></div>${Object.values(trains).sort((a, b) => a.seconde - b.seconde).map((a => `<div class="passage tile-${a.type.toLowerCase()}">
           <strong><p class="line-dot line-${a.type.toLowerCase()} enlarge outline-${a.type.toLowerCase()}">${a.type}</p></strong> <p> 
          <strong>${a.vers}</strong>
-          <br><span class="bulle"><strong>${a.temps}</strong></span>${a.voie}${a.statut}</p></div>`)).join("")}
+          <br><span class="bulle"><strong>${a.temps}</strong></span>${a.retard}${a.voie}${a.statut}</p></div>`)).join("")}
 
 `}
 else {conteneur.innerHTML=`<div class="buttonbar-train"></div><br><p class="lightmode">Aucun train trouvé</p>`}
@@ -516,6 +516,7 @@ const afficherTrainsArrivee = async () => {
       let temps_depart
       let temps_arrivee
       let statut = ""
+      let bulle_retard = ""
       let clé = de+vers+(depart_seconde || arrivee_seconde)
       if (passage.an) {statut=`<span class="bulle"><strong>ANNULÉ</strong></span>`}
       if (passage.x) {statut=`<span class="bulle"><strong>SUPPRIMÉ</strong></span>`}
@@ -525,22 +526,22 @@ const afficherTrainsArrivee = async () => {
         let reste_seconde = retard_depart%3600
         let minutes = (reste_seconde/60).toString()
         
-        retard_depart = ` + ${heure}h${('0'+minutes).slice(-2)} de retard`
+        retard_depart = ` + ${heure}h${('0'+minutes).slice(-2)}`
         }
         
       
-      else {retard_depart = ` + ${Math.floor(retard_depart/60)} min de retard`}}
+      else {retard_depart = ` + ${Math.floor(retard_depart/60)} min`}}
       if (retard_arrivee){
       if (retard_arrivee >= 3600) {
         let heure = Math.floor(retard_arrivee/3600).toString()
         let reste_seconde = retard_arrivee%3600
         let minutes = (reste_seconde/60).toString()
         
-        retard_arrivee = ` + ${heure}h${('0'+minutes).slice(-2)} de retard`
+        retard_arrivee = ` + ${heure}h${('0'+minutes).slice(-2)}`
         }
         
       
-      else {retard_arrivee = ` + ${Math.floor(retard_arrivee/60)} min de retard`}}
+      else {retard_arrivee = ` + ${Math.floor(retard_arrivee/60)} min`}}
       if (depart_seconde){
       if (depart_seconde >= 3600) {
         let heure = Math.floor(depart_total/3600).toString()
@@ -563,20 +564,19 @@ const afficherTrainsArrivee = async () => {
         
       
       else {temps_arrivee = `${Math.floor(arrivee_seconde/60)} min`}}
-
-
-      if (retard_depart) {temps_depart=temps_depart+retard_depart}
-      if (retard_arrivee) {temps_arrivee=temps_arrivee+retard_arrivee}
+        if (retard_arrivee) {
+        bulle_retard=`<span class="bulle retard"><strong>${retard_arrivee}</strong></span>`
+      
       if (temps_arrivee==="1 min" && son) {ttsTrains(type, de, "a")}
+        }
       
-      
-     if (!isParti && arrivee_seconde && arrivee_seconde+retard_seconde > 0) {trains[clé]={de: de, vers: vers, temps: temps_arrivee, seconde: arrivee_seconde, type: type, voie: voie, statut: statut}}
+     if (!isParti && arrivee_seconde && arrivee_seconde+retard_seconde > 0) {trains[clé]={de: de, vers: vers, temps: temps_arrivee, seconde: arrivee_seconde, type: type, voie: voie, statut: statut, retard: bulle_retard}}
     }
     if (passages.length >0){
     conteneur.innerHTML = `<div class="buttonbar-train"></div>${Object.values(trains).sort((a, b) => a.seconde - b.seconde).map((a => `<div class="passage tile-${a.type.toLowerCase()}">
           <strong><p class="line-dot line-${a.type.toLowerCase()} enlarge outline-${a.type.toLowerCase()}">${a.type}</p></strong> <p> 
          <strong>${a.de}</strong>
-          <br><span class="bulle"><strong>${a.temps}</strong></span>${a.voie}${a.statut}</p></div>`)).join("")}
+          <br><span class="bulle"><strong>${a.temps}</strong></span>${a.retard}${a.voie}${a.statut}</p></div>`)).join("")}
 
 `}
 else {conteneur.innerHTML=`<div class="buttonbar-train"></div><br><p class="lightmode">Aucun train trouvé</p>`}

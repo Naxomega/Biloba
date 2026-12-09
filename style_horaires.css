@@ -723,6 +723,9 @@ a,
     margin-right: 5px;
     
 }
+.bulle.retard {
+    background-color: orange;
+}
 #temps_reel{
     align-self: stretch;
 }
