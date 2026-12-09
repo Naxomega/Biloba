@@ -7,7 +7,10 @@
         "isPole": true,
         "isGare": true,
         "haveVeloCite": true,
-        "lignesMobigo": ["LR201", "LR202", "LR203", "LR205", "LR605", "LR204"]
+        "lignesMobigo": ["LR201", "LR202", "LR203", "LR205", "LR605", "LR204"],
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Gare de la Mouillère",
@@ -16,7 +19,10 @@
         "isArret": true,
         "isGare": true,
         "haveVeloCite": true,
-        "haveVeloParks": true
+        "haveVeloParks": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Temis",
@@ -24,7 +30,10 @@
         "isArret": true,
         "haveParkingRelais": true,
         "haveVeloParks": true,
-        "lignesMobigo": ["LR201", "LR202", "LR612"]
+        "lignesMobigo": ["LR201", "LR202", "LR612"],
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Chamars",
@@ -33,13 +42,19 @@
         "haveParkingRelais": false,
         "haveVeloCite": true,
         "haveVeloParks": true,
-        "lignesMobigo": ["LR207"]
+        "lignesMobigo": ["LR207"],
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_sncf": "École-Valentin",
         "isArret": false,
         "isGare": true,
-        "uic": 87710731
+        "uic": 87710731,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "École-Valentin"
 
     },
     {
@@ -47,251 +62,393 @@
         "isGare": true,
         "isArret": false,
         "uic": 87300863,
-        "lignesMobigo": ["LR208"]
+        "lignesMobigo": ["LR208"],
+        "poleUrbain": "Besançon"
     },
     {
         "nom_arret": "Remparts",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Battant",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Flore",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Isenbart",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Parc Micaud",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Canot",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "8 Mai",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Janvier",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Oudet",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Croix d'Arènes",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "8 Septembre",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Jean Cornet",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Granvelle",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Victor Hugo",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Lecourbe",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Fontaine-Argent",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Chamars Esplanade",
         "isArret": true,
         "haveVeloCite": true,
-        "haveVeloParks": true
+        "haveVeloParks": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Révolution",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Tristan Bernard",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Mermoz",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Liberté",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "République",
         "isArret": true,
         "isPole": true,
         "haveVeloCite": true,
-        "haveVeloParks": true
+        "haveVeloParks": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Poste",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Granges",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Centre St Pierre",
         "isArret": true,
         "haveVeloCite": true,
-        "lignesMobigo": ["LR201", "LR202", "LR203", "LR205", "LR204"]
+        "lignesMobigo": ["LR201", "LR202", "LR203", "LR205", "LR204"],
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Mairie",
         "isArret": true,
         "haveVeloCite": true,
-        "haveVeloParks": true
+        "haveVeloParks": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Leclerc",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Voirin",
         "isArret": true,
         "haveVeloCite": true,
-        "lignesMobigo": ["LR205"]
+        "lignesMobigo": ["LR205"],
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Lycée Jules Haag",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Marie Louise",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Gibelotte",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Stade Léo Lagrange",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "IUT",
         "isArret": true,
-        "haveVeloCite": true
+        "haveVeloCite": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Crous Université",
         "isArret": true,
         "haveVeloCite": true,
         "haveVeloParks": true,
-        "lignesMobigo": ["LR205"]
+        "lignesMobigo": ["LR205"],
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Micropolis",
         "isArret": true,
         "isPole": true,
         "haveParkingRelais": true,
-        "lignesMobigo": ["LR205", "LR207"]
+        "lignesMobigo": ["LR205", "LR207"],
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Ile de France",
         "isArret": true,
-        "haveParkingRelais": true
+        "haveParkingRelais": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Hauts du Chazal",
         "isArret": true,
-        "haveParkingRelais": true
+        "haveParkingRelais": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "St Claude",
         "isArret": true,
-        "haveParkingRelais": true
+        "haveParkingRelais": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Fort Benoît",
         "isArret": true,
-        "haveParkingRelais": true
+        "haveParkingRelais": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "UFR Santé",
         "isArret": true,
-        "haveVeloParks": true
+        "haveVeloParks": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "CHU Minjoz",
         "isArret": true,
-        "haveVeloParks": true
+        "haveVeloParks": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Malcombe",
         "isArret": true,
-        "haveVeloParks": true
+        "haveVeloParks": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Patinoire / Piscine",
         "isArret": true,
-        "haveVeloParks": true
+        "haveVeloParks": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "Chalezeule - Marnières",
         "isArret": true,
-        "haveVeloParks": true
+        "haveVeloParks": true,
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Chalezeule"
     },
     {
         "nom_arret": "Beauquier",
         "isArret": true,
-        "lignesMobigo": ["LR202"]
+        "lignesMobigo": ["LR202"],
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     },
     {
         "nom_arret": "École-Valentin - Valentin",
         "isArret": true,
-        "lignesMobigo": ["LR202"]
+        "lignesMobigo": ["LR202"],
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "École-Valentin"
     },
     {
         "nom_arret": "Rivotte",
         "isArret": true,
-        "lignesMobigo": ["LR203", "LR204"]
+        "lignesMobigo": ["LR203", "LR204"],
+        "reseauUrbain": "Ginko",
+        "poleUrbain": "Besançon",
+        "ville": "Besançon"
     }
 ]
