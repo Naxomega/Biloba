@@ -6,4 +6,4 @@ Notez qu'écrirez cette documentation n'est pas une priorité, je préfère me c
 
 #### Liens
 
-* [Page Horaires](Doc\horaires.md)
+* [Page Horaires](horaires.md)

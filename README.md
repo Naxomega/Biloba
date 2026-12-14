@@ -42,7 +42,7 @@ Vous noterez que c'est un peu comme une arborescence. Et mon objectif c'est de r
 
 Je vais pour l'instant laisser tout comme c'est actuellement, car cela me permet d'avoir une forme de contrôle sur les données, et de pouvoir plus facilement réparer des éventuelles erreurs faites par moi ou KBM.
 # Documentation
-Elle est accessible [ici](Doc\documentation.md)
+Elle est accessible [ici](Doc/documentation.md)
 # Mentions Légales
 Ginko, Les mobilités de Grand Besançon Métropole est une marque déposée par Grand Besançon Métropole, touts droits réservés
 # Crédits
