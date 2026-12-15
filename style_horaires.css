@@ -173,6 +173,9 @@ body {
 .buttons.selected {
     background-color: #007C91;
 }
+.buttons.grise {
+    color: #999;
+}
 
 
 
@@ -635,7 +638,7 @@ a,
     justify-content: center;
     align-items: center;
     flex: 1 1 45%;      
-    max-width: 200px;   
+      
     min-width: 120px;   
     height: 48px;
     color: white;
@@ -643,8 +646,8 @@ a,
     text-decoration: none;
     text-align: center;
     border-radius: 10px;
-    background-color: var(--line-color, #d3414e);
-    transition: background-color 0.3s, transform 0.2s;
+    background-color: var(rgba(0, 0, 0, 0));
+    transition: background-color 0.3s, transform 0.2s, color 0.2s;
     font-size: 18px;
     box-sizing: border-box;
     outline: none;
@@ -652,12 +655,17 @@ a,
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+        border: solid rgba(0, 0, 0, 0.4) 1px;
+    color: black;
+
     
 }
 
 .line-link:hover {
-    background-color: #b0303e;
+    background-color:#00ABC4;
     transform: scale(1.05);
+    border: solid rgba(0, 0, 0, 0) 1px;
+    color: white;
 }
 
 .line-link span {
@@ -863,7 +871,10 @@ a,
     .buttons.selected {
     background-color: #00BCD4;
 }
-
+.line-link {
+    border: solid rgba(255, 255, 255, 0.4) 1px;
+    color: white;
+    }
 
 }
 
