@@ -190,6 +190,7 @@
 for (let index = 0; index < passages.length; index++) {
       let cletemp = passages[index]
       let part1 = cletemp.numLignePublic
+      let ligne_aff=cletemp.numLignePublic
       let part2 = cletemp.destination
       let vehicule = cletemp.numVehicule
       if (part1==='Ginko Citadelle'){part1="Cit."}
@@ -211,7 +212,7 @@ for (let index = 0; index < passages.length; index++) {
       if (part2===arretcible) {// n'affiche pas le trajet si il effectue son terminus ici
         }                      // normalement fonctionnel coté API sauf pour la ligne T1 (ex-T2) coté Gare Viotte                                                    
       else if (!trajets[cle]) {
-          trajets[cle] = {ligne: part1, destination: part2, temps: [attente], prio: prio}
+          trajets[cle] = {ligne: part1, destination: part2, temps: [attente], prio: prio, ligne_aff: ligne_aff}
       }
       else if (trajets[cle] && attente==="Non desservi" || trajets[cle] && attente==="Non desservis") {trajets[cle].prio=-1;}
 
@@ -223,8 +224,8 @@ for (let index = 0; index < passages.length; index++) {
 console.log(trajets)
     // 3. Affichage
    conteneur.innerHTML = Object.values(trajets).sort((a, b) => b.prio - a.prio).map((p => `<div class="passage tile-${p.ligne.toLowerCase()}">
-          <strong><p class="line-dot line-${p.ligne.toLowerCase()} enlarge outline-${p.ligne.toLowerCase()}">${p.ligne}</p></strong> <p> 
-         <strong>${p.destination}</strong>
+          <a class="r-underline" href="dest.html?ligne=${p.ligne_aff}"><strong><p class="line-dot line-${p.ligne.toLowerCase()} enlarge outline-${p.ligne.toLowerCase()}">${p.ligne}</p></strong></a>
+          <p><a class="r-underline" href="arrets.html?ligne=${p.ligne_aff}&dest=${p.destination}"><strong>${p.destination}</strong></a>
           <br><span class="bulle"><strong>${p.temps.join(`</span></strong><strong><span class="bulle">`)}</strong></span></p></div>`)).join("");
     
 

@@ -877,6 +877,6 @@ a,
     }
 
 }
-
+.r-underline {text-decoration: none; color: inherit;}
 .buttons.depart.selected {background-color: #1074BB;}
 .buttons.arrivee.selected {background-color: #288946;}
