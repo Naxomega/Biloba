@@ -31,7 +31,9 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     const arretcible = urlParams.get('arret');
+    const mode = urlParams.get('mode');
     const arretalt = urlParams.get('arretalt');
+    let uic = urlParams.get('uic');
     const ligne = urlParams.get('ligne');
     const dest = urlParams.get('dest');
     const provenance = urlParams.get("provenance");
@@ -267,11 +269,15 @@ const afficherTrainsDepart = async () => {
     else {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son grise"><i class="fa-solid fa-volume-xmark"></i></a>`}
   //alert("Fonction pas encore implémentée :/")
   isRunning = "SNCFd"
+  if (uic) {console.log("UIC fourni")}
+  else {
+    console.log("UIC non fourni")
     const nom = await nom_gare()
   console.log(nom)
   titre.innerHTML = `<h2>${nom}</h2>`
-    const uic = await id_gare()
-  console.log(uic)
+    uic = await id_gare()
+  console.log(uic)}
+    
   console.log(isRunning)
     const horaire_train = await fetch(`https://api.trainnomade.fr/gare/${uic}.json`)
                 .then(response => {
@@ -286,6 +292,7 @@ const afficherTrainsDepart = async () => {
     identifiants = horaire_train.noms // syntaxe : identifiantnas[uic gare]
     console.log(identifiants)
     console.log(identifiants[uic])
+    if (!arretcible) {titre.innerHTML=`<h2>${identifiants[uic]}</h2>`}
     let passages = horaire_train.passages
     let typetrain = {}
     typetrain["regionalRail"] = "TER"
@@ -462,10 +469,15 @@ const afficherTrainsArrivee = async () => {
   if (son) {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son grise"><i class="fa-solid fa-volume-low"></i></a>`}
     else {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son grise"><i class="fa-solid fa-volume-xmark"></i></a>`}
   isRunning = "SNCFa"
+    if (uic) {console.log("UIC fourni")}
+  else {
+    console.log("UIC non fourni")
     const nom = await nom_gare()
   console.log(nom)
-    const uic = await id_gare()
-  console.log(uic)
+  titre.innerHTML = `<h2>${nom}</h2>`
+    uic = await id_gare()
+  console.log(uic)}
+    
   console.log(isRunning)
     const horaire_train = await fetch(`https://api.trainnomade.fr/gare/${uic}.json`)
                 .then(response => {
@@ -480,6 +492,7 @@ const afficherTrainsArrivee = async () => {
     identifiants = horaire_train.noms // syntaxe : identifiantnas[uic gare]
     console.log(identifiants)
     console.log(identifiants[uic])
+    if (!arretcible) {titre.innerHTML=`<h2>${identifiants[uic]}</h2>`}
     let passages = horaire_train.passages
     let typetrain = {}
     typetrain["regionalRail"] = "TER"
@@ -623,7 +636,7 @@ const infosTrain = async (id,p) => {
   const trajetCible = toutstrains.trains[id]
   
   const gares = trajetCible.ar
-  let garesNoms = []
+  let garesNoms = {}
   for (let index = 0; index < gares.length; index++) {
     const element = gares[index];
     const apiSncf = await fetch(`https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/gares-de-voyageurs/records?select=nom&where=codes_uic%3D${element.s}&limit=1`)
@@ -638,12 +651,12 @@ const infosTrain = async (id,p) => {
     let nomGare = apiSncf.results[0]?.nom || identifiants[element.s]|| "Inconnu"
     
     
-    garesNoms.push(nomGare)
+    garesNoms[index]={nom: nomGare, uic:element.s}
   }
   console.log(garesNoms)
   titre.innerHTML=`<h2>Train ${id}</h2>`
-  conteneur.innerHTML = `<br>${garesNoms.map(a=>
-        `<a class="line-link" onclick="nonImp()">${a}</a>`
+  conteneur.innerHTML = `<br>${Object.values(garesNoms).map(a=>
+        `<a class="line-link" href="horaires.html?mode=Trains&uic=${a.uic}">${a.nom}</a>`
 ).join("<br>")}`
 
 }
@@ -704,7 +717,9 @@ const bottomBar = () => {
   }
 });
 };
-bottomBar(); afficherHoraires(arretcible);
+bottomBar(); 
+if (mode=="Ginko") {afficherHoraires(arretcible);}
+else if (mode=="Trains") {afficherTrainsDepart(uic)}
 setInterval(() => { if (isRunning==="Ginko"){afficherHoraires(arretcible)};
                     if (isRunning==="SNCFa"){afficherTrainsArrivee()}
                     if (isRunning==="SNCFd"){afficherTrainsDepart()};}, 10000)
