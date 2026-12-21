@@ -720,6 +720,7 @@ const bottomBar = () => {
 bottomBar(); 
 if (mode=="Ginko") {afficherHoraires(arretcible);}
 else if (mode=="Trains") {afficherTrainsDepart(uic)}
+else {afficherHoraires(arretcible);}
 setInterval(() => { if (isRunning==="Ginko"){afficherHoraires(arretcible)};
                     if (isRunning==="SNCFa"){afficherTrainsArrivee()}
                     if (isRunning==="SNCFd"){afficherTrainsDepart()};}, 10000)
