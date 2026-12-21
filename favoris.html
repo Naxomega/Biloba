@@ -48,8 +48,9 @@ const drawLignes = () => {
     
     
         boutons.innerHTML = `<a onclick="drawArrets(); return true"><p>Arrêts</p></a>
-        <a class="selected" onclick="drawLignes(); return true"><p>Lignes</p></a>
-        <a onclick="drawDestinations(); return true"><p>Destinations</p></a>`
+        <a class="selected buttons" onclick="drawLignes(); return true"><p>Lignes</p></a>
+        <a class="buttons" onclick="drawDestinations(); return true"><p>Destinations</p></a>
+        <a class="buttons" onclick="drawGares(); return true"><p>Gares</p></a>`
             
     
 
@@ -66,9 +67,10 @@ const drawDestinations = () => {
         console.log(arretsproches)
     
     
-        boutons.innerHTML = `<a onclick="drawArrets(); return true"><p>Arrêts</p></a>
-        <a onclick="drawLignes(); return true"><p>Lignes</p></a>
-        <a class="selected" onclick="drawDestinations(); return true"><p>Destinations</p></a>`
+        boutons.innerHTML = `<a class="buttons" onclick="drawArrets(); return true"><p>Arrêts</p></a>
+        <a class="buttons" onclick="drawLignes(); return true"><p>Lignes</p></a>
+        <a class="selected buttons" onclick="drawDestinations(); return true"><p>Destinations</p></a>
+        <a class="buttons" onclick="drawGares(); return true"><p>Gares</p></a>`
             
     
 
@@ -86,9 +88,28 @@ const drawArrets = () => {
         conteneur.innerHTML = arretsproches
         if (arretsproches === "") {conteneur.innerHTML = `<p class="lightmode">Vous n'avez ajouté aucun arrêt en favoris (bouton étoile)</p>`}
         console.log(arretsproches)
-    boutons.innerHTML = `<a class="selected" onclick="drawArrets(); return true"><p>Arrêts</p></a>
-        <a onclick="drawLignes(); return true"><p>Lignes</p></a>
-        <a onclick="drawDestinations(); return true"><p>Destinations</p></a>`
+    boutons.innerHTML = `<a class="selected buttons" onclick="drawArrets(); return true"><p>Arrêts</p></a>
+        <a class="buttons" onclick="drawLignes(); return true"><p>Lignes</p></a>
+        <a class="buttons" onclick="drawDestinations(); return true"><p>Destinations</p></a>
+        <a class="buttons" onclick="drawGares(); return true"><p>Gares</p></a>`
+            
+    
+
+   
+};
+const drawGares = () => {
+  
+    let fav_gare = JSON.parse(localStorage.getItem('fav_gare')) || [];
+    console.log(fav_gare)
+    
+      const contenu = Object.values(fav_gare).map((a) => `<a href="horaires.html?uic=${a.uic}&provenance=Favoris&mode=Trains" class="line-link"><span>${a.nom}</span></a><br>`).join("");  
+        conteneur.innerHTML = contenu
+        if (contenu === "") {conteneur.innerHTML = `<p class="lightmode">Vous n'avez ajouté aucune gare en favoris (bouton étoile)</p>`}
+        console.log(contenu)
+    boutons.innerHTML = `<a class="buttons" onclick="drawArrets(); return true"><p>Arrêts</p></a>
+        <a class="buttons" onclick="drawLignes(); return true"><p>Lignes</p></a>
+        <a class="buttons" onclick="drawDestinations(); return true"><p>Destinations</p></a>
+        <a class="buttons selected" onclick="drawGares(); return true"><p>Gares</p></a>`
             
     
 
@@ -96,7 +117,7 @@ const drawArrets = () => {
 };
 
 
-drawArrets();
+drawGares();
 
   </script>
   

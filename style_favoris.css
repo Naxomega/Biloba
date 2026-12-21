@@ -223,61 +223,8 @@ a,
 
 }
 
-.buttonbar {
-    display: flex;
-    justify-content: space-evenly;
 
-}
-.buttonbar a {
-    max-width: max-content;
-    min-width: 30%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex: 1 1 45%;
-       
 
-    height: 25px;
-    color: black;
-    font-weight: bold;
-    text-decoration: none;
-    text-align: center;
-    border-radius: 10px;
-    background-color: var(--line-color, #BBB);
-    transition: background-color 0.3s, transform 0.2s;
-    font-size: 13px;
-    box-sizing: border-box;
-    outline: none;
-    cursor: pointer;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-.buttonbar a.selected {
-    max-width: max-content;
-    min-width: 30%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex: 1 1 45%;
-       
-
-    height: 25px;
-    color: white;
-    font-weight: bold;
-    text-decoration: none;
-    text-align: center;
-    border-radius: 10px;
-    background-color:  #666;
-    transition: background-color 0.3s, transform 0.2s;
-    font-size: 13px;
-    box-sizing: border-box;
-    outline: none;
-    cursor: pointer;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
 
 
 .line-link {
@@ -374,7 +321,7 @@ a,
     color: white;
     }
     .buttonbar a.selected {background-color: #666;}
-    .buttonbar a {background-color: #333; color: white;}
+    .buttonbar a {color: black; background-color: #CCC;}
 
 }
 .bulle {
@@ -404,7 +351,7 @@ a,
     
 }
 
-.selected {background-color: #00ABC4;padding: 5px;border-radius: 5px;}
+.buttonbar a.selected {background-color: #AAA;padding: 5px;border-radius: 5px; color:black;}
 .bar-container {
     position: fixed;
     bottom: 15px;
@@ -451,3 +398,20 @@ a,
 .circle1 {animation: clignote_circle1 3s infinite;}
 .circle2 {animation: clignote_circle2 3s infinite;}
 .circle3 {animation: clignote_circle3 3s infinite;}
+
+.buttonbar {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+.buttonbar a {
+    background-color: #333;
+    padding: 5px;
+    border-radius: 5px;
+    flex: 1;
+    color: white;
+    cursor: pointer;
+    height: min-content;
+}

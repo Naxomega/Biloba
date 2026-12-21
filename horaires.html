@@ -142,29 +142,30 @@
     const response = await callGinko("TR/getTempsLieu", { nom: nomArret, nb:nombre_horaire });
     lat_arret=response.latitude
     lon_arret=response.longitude
+    console.log()
     if (fav_arret.includes(nomArret)) {
       if (type.includes("gare")){ boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
                       <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()" class="buttons"><i class="fa-solid fa-star"></i></a>
+                      <a onclick="toggle_fav('Arret')" class="buttons"><i class="fa-solid fa-star"></i></a>
                       <a onclick="afficherTrainsDepart()" class="buttons"><i class="fa-solid fa-train"></i></a>
                       <a onclick="afficherInfoGinko()" class="buttons"><i class="fa-solid fa-info"></i></a>
                       `}
       
       else {boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
                       <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()" class="buttons"><i class="fa-solid fa-star"></i></a>
+                      <a onclick="toggle_fav('Arret')" class="buttons"><i class="fa-solid fa-star"></i></a>
                       <a onclick="afficherInfoGinko()" class="buttons"><i class="fa-solid fa-info"></i></a>
                       `
     }}
     else { if (type.includes("gare")){boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
                       <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()" class="buttons"><i class="fa-regular fa-star"></i></a>
+                      <a onclick="toggle_fav('Arret')" class="buttons"><i class="fa-regular fa-star"></i></a>
                       <a onclick="afficherTrainsDepart()" class="buttons"><i class="fa-solid fa-train"></i></a>
                       <a onclick="afficherInfoGinko()" class="buttons"><i class="fa-solid fa-info"></i></a>
                       `}
       else {boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
                       <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()" class="buttons"><i class="fa-regular fa-star"></i></a>
+                      <a onclick="toggle_fav('Arret')" class="buttons"><i class="fa-regular fa-star"></i></a>
                       <a onclick="afficherInfoGinko()" class="buttons"><i class="fa-solid fa-info"></i></a>
                       `
     }}
@@ -249,34 +250,20 @@ const toggleSon = () => {
   else if (son===false) {son=true;bouton.innerHTML=son_active;console.log("Son active")}
 }
 const afficherTrainsDepart = async () => {
-  
+  let nom
   console.log("Fonction inoquée!")
-  let fav_arret = JSON.parse(localStorage.getItem('fav_arrets')) || [];
-  if (fav_arret.includes(arretcible)) {
-      boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
-      <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()" class="buttons"><i class="fa-solid fa-star"></i></a>
-                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
-                      <a onclick="nonImp()" class="buttons grise"><i class="fa-solid fa-info"></i></a>`}
-      
-      
-    else { boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
-    <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav" class="buttons"><i class="fa-regular fa-star"></i></a>
-                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
-                      <a onclick="nonImp()" class="buttons grise"><i class="fa-solid fa-info"></i></a>`}
-    if (son) {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son grise"><i class="fa-solid fa-volume-low"></i></a>`}
-    else {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son grise"><i class="fa-solid fa-volume-xmark"></i></a>`}
-  //alert("Fonction pas encore implémentée :/")
   isRunning = "SNCFd"
   if (uic) {console.log("UIC fourni")}
   else {
     console.log("UIC non fourni")
-    const nom = await nom_gare()
+    nom = await nom_gare()
   console.log(nom)
   titre.innerHTML = `<h2>${nom}</h2>`
     uic = await id_gare()
   console.log(uic)}
+
+  
+  
     
   console.log(isRunning)
     const horaire_train = await fetch(`https://api.trainnomade.fr/gare/${uic}.json`)
@@ -292,7 +279,26 @@ const afficherTrainsDepart = async () => {
     identifiants = horaire_train.noms // syntaxe : identifiantnas[uic gare]
     console.log(identifiants)
     console.log(identifiants[uic])
-    if (!arretcible) {titre.innerHTML=`<h2>${identifiants[uic]}</h2>`}
+    nom = identifiants[uic]
+    if (!arretcible) {titre.innerHTML=`<h2>${nom}</h2>`}
+    let fav_gare = JSON.parse(localStorage.getItem('fav_gare')) || [];
+  if (fav_gare.some(a => a.uic === parseInt(uic))) {
+      boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
+      <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
+                      <a onclick="toggle_fav('Gare', '${nom}', ${uic}, 'd')" class="buttons"><i class="fa-solid fa-star"></i></a>
+                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
+                      <a onclick="nonImp()" class="buttons grise"><i class="fa-solid fa-info"></i></a>`}
+      
+      
+    else { boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
+    <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
+                      <a onclick="toggle_fav('Gare', '${nom}', ${uic}, 'd')" class="buttons"><i class="fa-regular fa-star"></i></a>
+                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
+                      <a onclick="nonImp()" class="buttons grise"><i class="fa-solid fa-info"></i></a>`}
+    if (son) {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son grise"><i class="fa-solid fa-volume-low"></i></a>`}
+    else {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son grise"><i class="fa-solid fa-volume-xmark"></i></a>`}
+  //alert("Fonction pas encore implémentée :/")
+  
     let passages = horaire_train.passages
     let typetrain = {}
     typetrain["regionalRail"] = "TER"
@@ -450,33 +456,20 @@ const afficherInfoGinko = async () => {
     
 }
 const afficherTrainsArrivee = async () => {
+  let nom
   console.log("Fonction inoquée!")
-  
-  if (fav_arret.includes(arretcible)) {
-      boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
-      <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()" class="buttons"><i class="fa-solid fa-star"></i></a>
-                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
-                      <a onclick="nonImp()" class="buttons grise"><i class="fa-solid fa-info"></i></a>`}
-      
-      
-    else { boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
-    <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
-                      <a onclick="toggle_fav()" class="buttons"><i class="fa-regular fa-star"></i></a>
-                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
-                      <a onclick="nonImp()" class="buttons grise"><i class="fa-solid fa-info"></i></a>`}
-      
-  if (son) {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son grise"><i class="fa-solid fa-volume-low"></i></a>`}
-    else {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son grise"><i class="fa-solid fa-volume-xmark"></i></a>`}
-  isRunning = "SNCFa"
-    if (uic) {console.log("UIC fourni")}
+  isRunning = "SNCFd"
+  if (uic) {console.log("UIC fourni")}
   else {
     console.log("UIC non fourni")
-    const nom = await nom_gare()
+    nom = await nom_gare()
   console.log(nom)
   titre.innerHTML = `<h2>${nom}</h2>`
     uic = await id_gare()
   console.log(uic)}
+
+  
+  
     
   console.log(isRunning)
     const horaire_train = await fetch(`https://api.trainnomade.fr/gare/${uic}.json`)
@@ -492,7 +485,25 @@ const afficherTrainsArrivee = async () => {
     identifiants = horaire_train.noms // syntaxe : identifiantnas[uic gare]
     console.log(identifiants)
     console.log(identifiants[uic])
-    if (!arretcible) {titre.innerHTML=`<h2>${identifiants[uic]}</h2>`}
+    nom = identifiants[uic]
+    if (!arretcible) {titre.innerHTML=`<h2>${nom}</h2>`}
+    let fav_gare = JSON.parse(localStorage.getItem('fav_gare')) || [];
+  if (fav_gare.some(a => a.uic === parseInt(uic))) {
+      boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
+      <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
+                      <a onclick="toggle_fav('Gare', '${nom}', ${uic}, 'd')" class="buttons"><i class="fa-solid fa-star"></i></a>
+                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
+                      <a onclick="nonImp()" class="buttons grise"><i class="fa-solid fa-info"></i></a>`}
+      
+      
+    else { boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
+    <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
+                      <a onclick="toggle_fav('Gare', '${nom}', ${uic}, 'd')" class="buttons"><i class="fa-regular fa-star"></i></a>
+                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
+                      <a onclick="nonImp()" class="buttons grise"><i class="fa-solid fa-info"></i></a>`}
+    if (son) {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son grise"><i class="fa-solid fa-volume-low"></i></a>`}
+    else {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son grise"><i class="fa-solid fa-volume-xmark"></i></a>`}
+  //alert("Fonction pas encore implémentée :/")
     let passages = horaire_train.passages
     let typetrain = {}
     typetrain["regionalRail"] = "TER"
@@ -727,11 +738,13 @@ setInterval(() => { if (isRunning==="Ginko"){afficherHoraires(arretcible)};
 setInterval(() => {if (isRunning==="Ginko"){ttscache=[]}}, 60000)
 
  // Rafraîchit les résultats tout les 10s selon les recommandations de Ginko
-    
-const toggle_fav = () => {
-  console.log("Fonction invoquée!")
+
+const toggle_fav = (type, nom, uic, prov) => {
+  console.log("Fonction toggle_fav invoquée!")
+  let fav_gare = JSON.parse(localStorage.getItem('fav_gare')) || [];
   let fav_arret = JSON.parse(localStorage.getItem('fav_arrets')) || [];
-  if (fav_arret.includes(arretcible)) {
+  if (type==="Arret") {if (
+    fav_arret.includes(arretcible)) {
       const index = fav_arret.indexOf(arretcible);
       fav_arret.splice(index, 1)
       localStorage.setItem('fav_arrets', JSON.stringify(fav_arret));
@@ -742,7 +755,26 @@ const toggle_fav = () => {
       fav_arret.push(arretcible)
       localStorage.setItem('fav_arrets', JSON.stringify(fav_arret));
       console.log("Favori ajouté")
-    }afficherHoraires(arretcible)
+    }afficherHoraires(arretcible)}
+  
+  if (type=="Gare") {
+    console.log("mode gare")
+    if (
+    fav_gare.some(a => a.uic === parseInt(uic))) {
+      const index = fav_gare.findIndex(a => a.uic === parseInt(uic));
+      fav_gare.splice(index, 1)
+      localStorage.setItem('fav_gare', JSON.stringify(fav_gare));
+      
+      console.log("Favori retiré")
+    }
+    else {
+      fav_gare.push({nom: nom, uic: uic})
+      localStorage.setItem('fav_gare', JSON.stringify(fav_gare));
+      console.log("Favori ajouté")
+    }
+    if (prov==="d") {afficherTrainsDepart(uic)}
+    else if (prov==="a") {afficherTrainsArrivee(uic)}
+  }
 }
   </script>
 
