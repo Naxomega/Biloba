@@ -280,25 +280,30 @@ const afficherTrainsDepart = async () => {
     console.log(identifiants)
     console.log(identifiants[uic])
     nom = identifiants[uic]
-    if (!arretcible) {titre.innerHTML=`<h2>${nom}</h2>`}
+    if (!arretcible) {titre.innerHTML=`<h2>${nom}</h2>`;pagetitre.innerHTML = `Biloba - Gare | ${nom}`}
     let fav_gare = JSON.parse(localStorage.getItem('fav_gare')) || [];
   if (fav_gare.some(a => a.uic === parseInt(uic))) {
       boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
-      <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
+      <a id="boutonLoc" href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
                       <a onclick="toggle_fav('Gare', '${nom}', ${uic}, 'd')" class="buttons"><i class="fa-solid fa-star"></i></a>
-                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
-                      <a onclick="nonImp()" class="buttons grise"><i class="fa-solid fa-info"></i></a>`}
+                      <a id="boutonGinko" onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
+                      <a class="buttons grise"><i class="fa-solid fa-info"></i></a>`}
       
       
     else { boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
-    <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
+    <a id="boutonLoc" href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
                       <a onclick="toggle_fav('Gare', '${nom}', ${uic}, 'd')" class="buttons"><i class="fa-regular fa-star"></i></a>
-                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
-                      <a onclick="nonImp()" class="buttons grise"><i class="fa-solid fa-info"></i></a>`}
+                      <a id="boutonGinko" onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
+                      <a class="buttons grise"><i class="fa-solid fa-info"></i></a>`}
     if (son) {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son grise"><i class="fa-solid fa-volume-low"></i></a>`}
     else {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son grise"><i class="fa-solid fa-volume-xmark"></i></a>`}
   //alert("Fonction pas encore implémentée :/")
-  
+   if (!arretcible) { document.getElementById("boutonGinko").classList.add("grise")
+                      document.getElementById("boutonLoc").classList.add("grise")
+                      document.getElementById("boutonGinko").removeAttribute("onclick")
+                      document.getElementById("boutonLoc").removeAttribute("href")
+                    }
+    
     let passages = horaire_train.passages
     let typetrain = {}
     typetrain["regionalRail"] = "TER"
@@ -486,24 +491,29 @@ const afficherTrainsArrivee = async () => {
     console.log(identifiants)
     console.log(identifiants[uic])
     nom = identifiants[uic]
-    if (!arretcible) {titre.innerHTML=`<h2>${nom}</h2>`}
+    if (!arretcible) {titre.innerHTML=`<h2>${nom}</h2>`;pagetitre.innerHTML = `Biloba - Gare | ${nom}`}
     let fav_gare = JSON.parse(localStorage.getItem('fav_gare')) || [];
   if (fav_gare.some(a => a.uic === parseInt(uic))) {
       boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
-      <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
+      <a id="boutonLoc" href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
                       <a onclick="toggle_fav('Gare', '${nom}', ${uic}, 'd')" class="buttons"><i class="fa-solid fa-star"></i></a>
-                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
-                      <a onclick="nonImp()" class="buttons grise"><i class="fa-solid fa-info"></i></a>`}
+                      <a id="boutonGinko" onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
+                      <a class="buttons grise"><i class="fa-solid fa-info"></i></a>`}
       
       
     else { boutons.innerHTML = `<a onclick="history.back()" class="buttons"><i class="fa-solid fa-arrow-left"></i></a>
-    <a href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
+    <a id="boutonLoc" href="carte.html?lat=${lat_arret}&lon=${lon_arret}&zoom=16" class="buttons"><i class="fa-solid fa-location-dot"></i></a>
                       <a onclick="toggle_fav('Gare', '${nom}', ${uic}, 'd')" class="buttons"><i class="fa-regular fa-star"></i></a>
-                      <a onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
-                      <a onclick="nonImp()" class="buttons grise"><i class="fa-solid fa-info"></i></a>`}
+                      <a id="boutonGinko" onclick="afficherGinko()" class="buttons"><i class="fa-solid fa-bus-simple"></i></i></a>
+                      <a class="buttons grise"><i class="fa-solid fa-info"></i></a>`}
     if (son) {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son grise"><i class="fa-solid fa-volume-low"></i></a>`}
     else {boutons.innerHTML = boutons.innerHTML + `<a onclick="toggleSon()" class="buttons bouton-son grise"><i class="fa-solid fa-volume-xmark"></i></a>`}
   //alert("Fonction pas encore implémentée :/")
+   if (!arretcible) { document.getElementById("boutonGinko").classList.add("grise")
+                      document.getElementById("boutonLoc").classList.add("grise")
+                      document.getElementById("boutonGinko").removeAttribute("onclick")
+                      document.getElementById("boutonLoc").removeAttribute("href")
+                    }
     let passages = horaire_train.passages
     let typetrain = {}
     typetrain["regionalRail"] = "TER"

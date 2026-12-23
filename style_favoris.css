@@ -352,6 +352,7 @@ a,
 }
 
 .buttonbar a.selected {background-color: #AAA;padding: 5px;border-radius: 5px; color:black;}
+.selected {background-color: #00ABC4;padding: 5px;border-radius: 5px;}
 .bar-container {
     position: fixed;
     bottom: 15px;
