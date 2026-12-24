@@ -40,6 +40,17 @@
     <div id="map">
     </div>
     <script type="module">
+    const destAbrege =  {
+                              "Centre-ville - 8 Septembre": "8 Sept.",
+                              "Campus Crous Université": "Campus",
+                              "Pôle Temis": "Temis",
+                              "Pôle Orchamps": "Orchamps",
+                              "Centre-ville - Battant": "Battant",
+                              "Espace Valentin": "Valentin",
+                              "Centre-ville - République": "République",
+                              "Palente Espace Industriel": "Palente"
+                        }
+      console.log(destAbrege)
        const urlParams = new URLSearchParams(window.location.search);
     const maplat = urlParams.get('lat') || 47.250000;
     const maplon = urlParams.get('lon') || 6.033330;
@@ -108,7 +119,7 @@ map.on(`popupopen`, async (e) => {
 for (let index = 0; index < passages.length; index++) {
       let cletemp = passages[index]
       let part1 = cletemp.numLignePublic
-      let part2 = cletemp.destination
+      let part2 = destAbrege[cletemp.destination] || cletemp.destination
       if (part1==='Ginko Citadelle'){part1="Cit."}
       if (part1==='Plan B'){part1="B"}
       let attente = cletemp.temps
@@ -127,16 +138,10 @@ for (let index = 0; index < passages.length; index++) {
       }
       
   }console.log(trajets)
-  conteneur.innerHTML = Object.values(trajets).filter(a => {
-    return(a.ligne === "T1" ||
-    a.ligne === "T2" ||
-    a.ligne === "L3" ||
-    a.ligne === "L4" ||
-    a.ligne === "L5" ||
-    a.ligne === "L6" ||
-    a.ligne === "B")
-
-  }).map((p => `<div class="passage tile-${p.ligne.toLowerCase()}">
+  const lignesEssentielles = new Set(["T1", "T2", "L3", "L4", "L5", "L6", "B"])
+  const haveLigneEss = Object.values(trajets).some(a=>lignesEssentielles.has(a.ligne))
+  const trajetsFiltre = haveLigneEss ? Object.values(trajets).filter(a=> lignesEssentielles.has(a.ligne)) : Object.values(trajets)
+  conteneur.innerHTML = trajetsFiltre.map((p => `<div class="passage tile-${p.ligne.toLowerCase()}">
           <strong><p class="line-dot line-${p.ligne.toLowerCase()} enlarge ">${p.ligne}</p></strong> <p> 
          <strong>${p.destination}</strong>
           <br><span class="bulle"><strong>${p.temps.join(`</span></strong><strong><span class="bulle">`)}</strong></span></p></div>`)).join("");
